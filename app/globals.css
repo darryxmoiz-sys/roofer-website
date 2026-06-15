@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Barlow Condensed', serif;
+  --font-body: 'Inter', sans-serif;
+  --color-primary:    #4A5568;
+  --color-secondary:  #8B2635;
+  --color-accent:     #F7F5F0;
+  --color-dark:       #1C1C1C;
+  --color-rust:       #C0392B;
+  --color-gold:       #D4A843;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 bg-[#8B2635] hover:bg-[#C0392B] text-white font-bold uppercase tracking-widest text-sm px-8 py-4 transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-2 border-2 border-[#F7F5F0] hover:bg-[#F7F5F0] hover:text-[#1C1C1C] text-[#F7F5F0] font-bold uppercase tracking-widest text-sm px-8 py-4 transition-all duration-300;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-[0_0_40px_rgba(139,38,53,0.4)];
+}
+
+/* Before/After Slider custom styles */
+.before-after-container { position: relative; overflow: hidden; }
+.slider-handle {
+  width: 3px;
+  background: #D4A843;
+  cursor: ew-resize;
+  position: absolute;
+  top: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slider-circle {
+  width: 48px; height: 48px;
+  background: #D4A843;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(212,168,67,0.6);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1C1C1C; }
+::-webkit-scrollbar-thumb { background: #4A5568; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #8B2635; }
